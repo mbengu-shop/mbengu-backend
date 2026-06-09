@@ -22,7 +22,7 @@ const getById = async (req, res) => {
 const create = async (req, res) => {
     try {
         const { nombre, descripcion, precio, stock, imagen_url, categoria_id, marca_id } = req.body;
-        // 🧠 LÓGICA DE NEGOCIO: si el stock es 0 el estado es agotado
+        // LÓGICA DE NEGOCIO: si el stock es 0 el estado es agotado
         const estado = stock === 0 ? 'agotado' : 'disponible';
         const [result] = await pool.query(
             'INSERT INTO productos (nombre, descripcion, precio, stock, estado, imagen_url, categoria_id, marca_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
@@ -37,7 +37,7 @@ const create = async (req, res) => {
 const update = async (req, res) => {
     try {
         const { nombre, descripcion, precio, stock, imagen_url, categoria_id, marca_id } = req.body;
-        // 🧠 LÓGICA DE NEGOCIO: si el stock es 0 el estado es agotado
+        // LÓGICA DE NEGOCIO: si el stock es 0 el estado es agotado
         const estado = stock === 0 ? 'agotado' : 'disponible';
         await pool.query(
             'UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, stock = ?, estado = ?, imagen_url = ?, categoria_id = ?, marca_id = ? WHERE id = ?',
