@@ -30,7 +30,8 @@ CREATE TABLE productos (
   orden_destacado INT DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_categoria FOREIGN KEY (categoria_id) REFERENCES categorias(id),
-  CONSTRAINT fk_marca FOREIGN KEY (marca_id) REFERENCES marcas(id)
+  CONSTRAINT fk_marca FOREIGN KEY (marca_id) REFERENCES marcas(id),
+  peso DECIMAL(10,2) DEFAULT NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE resenas (
@@ -53,7 +54,7 @@ INSERT INTO `categorias` (`id`, `nombre`, `descripcion`, `icono`) VALUES
   (6, 'Accesorios', 'Bolsos y accesorios', 'bolsa1.jpg'),
   (7, 'Uñas', 'Esmaltes de uñas', NULL);
 
-INSERT INTO `productos` (`id`, `nombre`, `descripcion`, `precio`, `stock`, `estado`, `imagen_url`, `categoria_id`, `marca_id`, `destacado`, `orden_destacado`) VALUES
+INSERT INTO `productos` (`id`, `nombre`, `descripcion`, `precio`, `stock`, `estado`, `imagen_url`, `categoria_id`, `marca_id`, `destacado`, `orden_destacado`,) VALUES
   (1, 'Bruma Facial Hidratante', 'Aporta frescura y luminosidad al instante', 12.00, 8, 'disponible', 'bruma.jpg', NULL, NULL, 1, 1),
   (2, 'Fijador de Maquillaje', 'Spray fijador para una duración de 24 horas', 15.50, 0, 'agotado', 'fijador1.jpg', 4, 1, 1, 2),
   (3, 'Labial rojo', 'Labial de larga duración y brillo intenso', 12.99, 5, 'disponible', 'gloss.jpg', NULL, NULL, 1, 3),
