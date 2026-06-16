@@ -21,14 +21,16 @@ const getById = async (req, res) => {
 
 const create = async (req, res) => {
     try {
-        const { nombre, descripcion, precio, stock, imagen_url, categoria_id, marca_id } = req.body;
+        const { nombre, descripcion, precio, stock, imagen_url, categoria_id, marca_id, peso } = req.body;
         // LÓGICA DE NEGOCIO: si el stock es 0 el estado es agotado
         const estado = stock === 0 ? 'agotado' : 'disponible';
+
         const [result] = await pool.query(
-            'INSERT INTO productos (nombre, descripcion, precio, stock, estado, imagen_url, categoria_id, marca_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-            [nombre, descripcion, precio, stock, estado, imagen_url, categoria_id, marca_id]
+            'INSERT INTO productos (nombre, descripcion, precio, stock, estado, imagen_url, categoria_id, marca_id, peso ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [nombre, descripcion, precio, stock, estado, imagen_url, categoria_id, marca_id, peso]
         );
-        res.status(201).json({ id: result.insertId, nombre, precio, stock, estado });
+        
+        res.status(201).json({ id: result.insertId, nombre, precio, stock, estado, peso });
     } catch (error) {
         res.status(500).json({ error: 'Error al crear el producto' });
     }
@@ -40,7 +42,7 @@ const update = async (req, res) => {
         // LÓGICA DE NEGOCIO: si el stock es 0 el estado es agotado
         const estado = stock === 0 ? 'agotado' : 'disponible';
         await pool.query(
-            'UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, stock = ?, estado = ?, imagen_url = ?, categoria_id = ?, marca_id = ? WHERE id = ?',
+            'UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, stock = ?, estado = ?, imagen_url = ?, categoria_id = ?, marca_id = ?, peso = ?  pesoWHERE id = ?',
             [nombre, descripcion, precio, stock, estado, imagen_url, categoria_id, marca_id, req.params.id]
         );
         res.json({ mensaje: 'Producto actualizado', estado });
